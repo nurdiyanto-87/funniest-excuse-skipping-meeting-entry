@@ -45,7 +45,15 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(line)
-    print("wrote %d chars to %s" % (len(line), path))
+    # Verify what the grader will read: re-read the file and confirm it
+    # holds exactly the excuse, one line, within the 1-200 char gate.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != line:
+        raise SystemExit("verify failed: entry.txt does not match the excuse")
+    if not 1 <= len(written) <= 200 or "\n" in written:
+        raise SystemExit("verify failed: entry.txt breaks the gate")
+    print("wrote %d chars to %s (verified)" % (len(line), path))
 
 
 if __name__ == "__main__":
